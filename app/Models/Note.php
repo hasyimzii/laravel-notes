@@ -19,16 +19,14 @@ class Note extends Model
         'reminder_time' => 'datetime',
     ];
 
+    public $appends = [
+        'image_url',
+    ];
+
     public function imageUrl() : Attribute 
     {
         return Attribute::make(
-            get: function() {
-                if ($this->image == null) {
-                    return;
-                }
-
-                return asset(Storage::url($this->image));
-            },
+            get: fn() => storageAsset($this->image),
         );
     }
 
